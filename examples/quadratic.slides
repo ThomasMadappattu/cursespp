@@ -1,0 +1,73 @@
+% title:  The Quadratic Formula
+% author: cursespp demo lecture
+%% Lines starting with %% are comments.
+%% Uncomment to give this lecture its own voice:
+%% % set tts_engine = piper
+%% % set audio_format = opus
+
+--- The Quadratic Formula
+@art art/banner.ans
+@layout top
+@say Welcome. In the next few minutes we will derive the quadratic formula, see why it works, and then meet a famous picture that comes from iterating a quadratic.
+
+A five-minute lecture: a few kilobytes of text and art, plus narration audio.
+
+Press **space** to pause, **→** for the next slide, **a** for autoplay.
+
+--- What is a quadratic?
+@art art/parabola.txt
+
+A *quadratic equation* has the form $ax^2 + bx + c = 0$ with $a \ne 0$.
+
+- Its graph is a **parabola**
+- It has at most **two** real roots
+- The roots are where the curve crosses the $x$ axis
+
+The plot shows $y = x^2 - 4$, with roots $x = \pm 2$.
+
+--- Completing the square
+Divide by $a$ and move $c$ across, then add $\left(\frac{b}{2a}\right)^2$ to both sides:
+
+$$ x^2 + \frac{b}{a}x + \frac{b^2}{4a^2} &= \frac{b^2}{4a^2} - \frac{c}{a} \\ \left(x + \frac{b}{2a}\right)^2 &= \frac{b^2 - 4ac}{4a^2} $$
+
+Taking square roots of both sides finishes the job.
+
+--- The formula
+$$ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} $$
+
+The **discriminant** $\Delta = b^2 - 4ac$ tells us how many real roots there are:
+
+$$ \text{roots} = \begin{cases} 2 & \Delta > 0 \\ 1 & \Delta = 0 \\ 0 & \Delta < 0 \end{cases} $$
+
+--- Worked example
+Solve $x^2 - 5x + 6 = 0$, so $a = 1$, $b = -5$, $c = 6$.
+
+$$ x = \frac{5 \pm \sqrt{25 - 24}}{2} = \frac{5 \pm 1}{2} $$
+
+1. $x_1 = 3$
+2. $x_2 = 2$
+
+Check: $3 \cdot 2 = 6 = c$ and $3 + 2 = 5 = -b$.
+
+--- Beyond the formula
+@image art/mandelbrot.jpg
+@layout right
+@split 45
+
+Iterate a quadratic map in the complex plane:
+
+$$ z_{n+1} = z_n^2 + c $$
+
+The values of $c$ for which $|z_n|$ stays bounded form the **Mandelbrot set**.
+
+Press **i** to switch the picture between colour blocks, ASCII and mono.
+
+--- Thank you
+@art art/bat.txt
+@wait 6
+@say That is all for today. Thank you for listening, and happy Halloween.
+
+```
+cursespp build quadratic.slides     # make the narration
+cursespp present quadratic.slides -a
+```

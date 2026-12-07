@@ -1,0 +1,22 @@
+# Doxygen configuration for cursespp.  Run:  doxygen   (output: docs/html/index.html)
+PROJECT_NAME           = cursespp
+PROJECT_BRIEF          = "Terminal library for Gutenberg books and ASCII-art lectures with narration"
+PROJECT_NUMBER         = 2.0
+OUTPUT_DIRECTORY       = docs
+INPUT                  = src docs/DESIGN.md README.md
+FILE_PATTERNS          = *.c *.h *.md
+USE_MDFILE_AS_MAINPAGE = README.md
+OPTIMIZE_OUTPUT_FOR_C  = YES
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+MARKDOWN_SUPPORT       = YES
+JAVADOC_AUTOBRIEF      = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+CALL_GRAPH             = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+INPUT_ENCODING         = UTF-8

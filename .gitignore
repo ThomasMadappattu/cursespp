@@ -1,0 +1,4 @@
+cursespp
+src/*.o
+docs/html/
+*.tar.gz
